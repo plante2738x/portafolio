@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ 
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Marjorie´s Portafolio</title>
+
+  <meta name="description" content="Portafolio personal - proyectos, certificaciones, aspiraciones y contacto" />
+  <style>
+    
+    :root{
+      --vino: #4b0808d0;         
+      --vino-light: #bb6464ff;   
+      --blanco: #c54b4b;
+      --text: rgb(116, 47, 47);
+      --muted: rgb(51, 8, 8);
+      --glass: rgba(255,255,255,0.08);
+      --card-radius: 12px;
+      --shadow-soft: 0 8px 24px rgba(0,0,0,0.18);
+      --accent: #c64a4a;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      
+      background: linear-gradient(135deg, var(--blanco) 0%, rgba(255,255,255,0.85) 20%,
+                  rgba(107,15,15,0.06) 50%, rgba(107,15,15,0.14) 60%, var(--vino) 100%);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:24px;
+    }
+
+   
+    header{
+      position:sticky;
+      top:0;
+      z-index:999;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.28));
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:10px 24px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .brand .logo{
+      width:44px;height:44px;border-radius:8px;background:var(--vino);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+      box-shadow:var(--shadow-soft);
+    }
+    .brand h1{font-size:18px;color:var(--vino);letter-spacing:0.4px}
+
+    nav ul{
+      display:flex;gap:12px;list-style:none;
+    }
+
+    nav a{
+      text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--text);
+      font-weight:600;
+    }
+    nav a.active{background:var(--vino);color:white;box-shadow:var(--shadow-soft)}
+    nav a:hover{background:rgba(107,15,15,0.08);color:var(--vino)}
+
+    
+    section{
+      padding:48px 0;
+    }
+
+    .section-title{
+      display:flex;align-items:baseline;gap:12px;margin-bottom:20px;
+    }
+    .section-title h2{font-size:28px;color:var(--vino)}
+    .section-desc{color:var(--muted);font-size:14px}
+
+    
+    .intro{
+      display:grid;grid-template-columns: 360px 1fr;gap:24px;align-items:center;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(228, 220, 220, 0.85));
+      border-radius:var(--card-radius);padding:20px;box-shadow:var(--shadow-soft);
+    }
+
+    .photo{
+      width:100%;height:360px;border-radius:10px;object-fit:cover;
+      display:block;
+      box-shadow: 0 10px 30px rgba(107,15,15,0.12);
+    }
+
+    .intro .name{
+      font-size:22px;color:var(--vino);margin-bottom:8px;font-weight:700;
+    }
+    .intro p{color:var(--text);line-height:1.5}
+
+    
+    .cert-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;
+      margin-top:18px;
+    }
+
+    .cert-card{
+      background:var(--glass);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+
+    .cert-badge{
+      font-weight:700;color:var(--vino);margin-bottom:8px;
+    }
+    .cert-year{font-size:13px;color:var(--muted)}
+
+    
+    .projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  padding: 20px;
+}
+
+.project-thumb {
+  background: #eec7c7;
+  border-radius: 15px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 10px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s ease;
+  cursor: pointer;
+}
+
+.project-thumb:hover {
+  transform: translateY(-6px);
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.p-title {
+  font-weight: bold;
+  color: #c2255c;
+  padding: 8px 0;
+  font-size: 1.1rem;
+}
+
+    
+    .aspirations{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:22px;
+      align-items:start;margin-top:18px;
+    }
+    .asp-item{
+      text-align:center;
+    }
+    .asp-item .asp-img{
+      width:120px;height:120px;border-radius:999px;object-fit:cover;display:block;margin:0 auto 12px;
+      box-shadow: 0 18px 30px rgba(107,15,15,0.18);transform:translateY(0);transition:transform .35s cubic-bezier(.2,.9,.2,1);
+    }
+    .asp-item .asp-img:hover{transform:translateY(-10px) rotate(-1deg)}
+    .asp-item p{font-size:14px;color:var(--muted)}
+
+   
+    .contact{
+      display:flex;gap:18px;align-items:center;
+      background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+      padding:18px;border-radius:12px;box-shadow:var(--shadow-soft);
+    }
+
+    .social{
+      display:flex;gap:18px;align-items:center;
+    }
+    .icon-wrap{display:flex;gap:12px;align-items:center}
+    .social .icon{
+      width:56px;height:56px;border-radius:10px;background:var(--vino);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:var(--shadow-soft)
+    }
+    .username{font-weight:700;color:var(--vino)}
+
+   
+    @media (max-width:900px){
+      .intro{grid-template-columns:1fr;gap:12px}
+      .modal-content{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      nav ul{display:none}
+      .nav{justify-content:space-between}
+    }
+
+   
+    .muted{color:var(--muted);font-size:13px}
+    .small{font-size:13px}
+    a.external{color:var(--vino);text-decoration:underline}
+    .modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 880px;
+  width: 90%;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.modal-content img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  background: #a82323;
+  color: white;
+  border: none;
+  font-size: 20px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 10000;
+}
+
+.close-btn:hover {
+  background: #7c1a1a;
+}
+/* PANTALLA INICIAL */
+.welcome-screen {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    var(--blanco) 0%,
+    rgba(255,255,255,0.9) 20%,
+    rgba(107,15,15,0.08) 55%,
+    var(--vino) 100%
+  );
+  animation: fadeIn 1.8s ease forwards;
+}
+
+.welcome-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  animation: slideUp 1.6s ease forwards;
+}
+
+/* ÍCONO SALUDANDO */
+.welcome-icon {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.22);
+  animation: wave 2.2s infinite ease-in-out;
+}
+
+/* TEXTO DE BIENVENIDA */
+.welcome-title {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--vino);
+  letter-spacing: 1px;
+  animation: fadeText 2.5s ease;
+}
+
+/* ANIMACIONES */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { transform: translateY(40px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeText {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* MOVIMIENTO DE "SALUDO" */
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(-6px); }
+}
+
+  </style>
+</head>
+<body>
+  <section class="welcome-screen">
+  <div class="welcome-content">
+    
+    <img src="MI FOTO.jpeg"class="welcome-icon">
+
+    <h1 class="welcome-title">WELCOME TO MARJORIE'S PORTAFOLIO</h1>
+  </div>
+</section>
+
+  
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">GE</div>
+        <h1>Marjorie Estrada</h1>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#home" class="nav-link active">START</a></li>
+          <li><a href="#certs" class="nav-link">CERTIFICATIONS</a></li>
+          <li><a href="#projects" class="nav-link">PROJECTS</a></li>
+          <li><a href="#aspirations" class="nav-link">ASPIRATIONS</a></li>
+          <li><a href="#contact" class="nav-link">CONTACT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+   
+    <section id="home">
+      <div class="section-title">
+        <h2> I'm Marjorie Estrada</h2>
+        <div class="section-desc muted"> Creative / student / passionate about international relations and business</div>
+      </div>
+
+      <div class="intro">
+        <div class="card">
+          
+          <img src="tu-foto.jpg" alt="Foto de Tu Nombre" class="photo" />
+        </div>
+
+        <div class="card">
+          <div class="name">Marjorie Giselle Estrada Ardón</div>
+          <p>
+            Hi Everyone,I am <strong>Marjorie</strong> a student and soon-to-be graduate in 2025. I am currently a scholarship recipient of the Súperate Fundación Poma program, an opportunity that has helped me grow both academically and personally.
+I am passionate about International Relations and Business, and I enjoy creating simple, useful, and visually appealing solutions that bring real value. I strongly believe in continuous learning; every day I look for new ways to improve my skills and discover something new.
+Here, you will find my certifications, projects, aspirations, and how to contact me.
+          </p>
+
+          <p style="margin-top:12px" class="muted small">
+           <h4>Location: El Salvador, Santa Tecla, Language: English and Spanish, Skills: Responsible, creative, teamwork, problem solving, critical thinking and proactivity.</h4>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="certs">
+      <div class="section-title">
+        <h2>CERTIFICATIONS</h2>
+        <div class="section-desc muted">Here you will find some of the certifications that have helped me in my academic record in the areas of English and computer science.</div>
+      </div>
+
+      <div class="card">
+        <p class="muted">During my three years in the Súperate program, I have taken on several challenges, including earning certifications in both technology and English. These experiences have helped me expand my abilities in these areas, apply them in my daily life, and support others along the way..</p>
+
+        <div class="cert-grid" style="margin-top:16px">
+          
+          <div class="cert-card">
+            <div class="cert-badge">2025 — Information Technology Specialist (JavaScript)</div>
+            <div class="cert-year">This certification was in the Javascript language, a programming code that today is used in website development.</div>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-badge">(2024)— Microsoft Office Specialist (MOS)Certification – Excel</div>
+            <div class="cert-year">In the MOS Excel certification, I learned about structure, formulas, etc. This challenge helped me expand my skills in that area.</div>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-badge">2024 — TOEIC Listening & Reading</div>
+            <div class="cert-year"> In 2024, during my junior year, I took the TOEIC test, the purpose of which is to evaluate my level of English in the areas of listening and reading, which are essential skills in everyday life. Thanks to them I can communicate better and understand more readings.</div>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-badge">2025 — TOEIC Speaking  & Writing</div>
+            <div class="cert-year">In 2025 I took my TOEIC Speaking and Writing tests, the purpose of which was to evaluate my level of English in speaking and writing, my grammar, and which I consider useful skills when communicating .</div>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-badge">2025 — TOEIC Listening & Reading</div>
+             <div class="cert-year">In 2025 I took another TOEIC certification in Listening and Reading at a more difficult level and so far I feel quite proud of my progress. These certifications helped me improve my English to an incredible level</div>   
+              </div>
+             </div>   
+        </div>
+      
+    </section>
+
+    
+    <section id="projects">
+  <div class="section-title">
+    <h2>PROJECTS</h2>
+    <div class="section-desc muted">
+      Here are some featured projects. Click on the image to see more.
+    </div>
+  </div>
+
+ 
+  <div class="projects-grid">
+
+    <div class="project-thumb" data-title="EXPO Tech" data-desc="This project was presented in front of all ¡Supérate! Centers of El Salvador, my team presented TrackMate a mobile app that connects car owners with repairshops and it help them to organize and simplify their tasks">
+      <img src="proy1.jpg.png" alt="TrackMate">
+      <div class="p-title">TrackMate</div>
+    </div>
+
+    <div class="project-thumb" data-title="Hackathon" data-desc="We created a website where users could buy, sell, or rent used cars safely and quickly. It was developed using PowerApps, and this was our first contact with digital solutions to social problems.">
+      <img src="proy2.jpg.png" alt="StarCars">
+      <div class="p-title">StarCars</div>
+    </div>
+
+    <div class="project-thumb" data-title="Social project" data-desc="This project aims to provide support to elderly people in nursing homes in our city with recreational activities, music, and artists. ">
+      <img src="Recurso 1@2x.png.png" alt="VisitArte">
+      <div class="p-title">VisitArte</div>
+    </div>
+
+    <div class="project-thumb" data-title="Feria" data-desc=" I developed this project with a classmate in my first year of secondary school for our mathematics fair. Its purpose is to provide a creative game where students can practise their division, addition, multiplication and subtraction skills.">
+      <img src="proy4.jpg.png" alt="Mathematical Pizza">
+      <div class="p-title">Mathematical Pizza</div>
+    </div>
+
+  </div>
+
+</section>
+
+    
+    <div id="modal" class="modal" aria-hidden="true">
+      <button id="closeModal" class="close-btn" aria-label="Cerrar">✕</button>
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <img id="modalImg" src="" alt="Vista ampliada" />
+        <div class="modal-side">
+          <h3 id="modalTitle" style="color:var(--vino);margin-bottom:8px">Título del proyecto</h3>
+          <p id="modalDesc" class="muted">Descripción del proyecto aparecerá aquí.</p>
+          <p style="margin-top:12px" class="small"><strong id="modalTech"></strong></p>
+          <p style="margin-top:12px"><a id="modalLink" href="#" target="_blank" class="external">Ver repositorio / demo</a></p>
+        </div>
+      </div>
+    </div>
+
+    
+    <section id="aspirations">
+      <div class="section-title">
+        <h2>ASPIRATIONS</h2>
+        <div class="section-desc muted">PERSONAL GOALS</div>
+      </div>
+
+      <div class="aspirations">
+        <div class="asp-item">
+          <img src="asp1.jpg.jpeg"  class="asp-img" />
+          <p>Graduating from high school </p>
+        </div>
+
+        <div class="asp-item">
+          <img src="asp2.jpg.jpeg"  class="asp-img" />
+          <p>Get my own house And personalize it my way</p>
+        </div>
+
+        <div class="asp-item">
+          <img src="asp3.jpg.jpeg" class="asp-img" />
+          <p>To obtain a scholarship, either from the government or a talent scholarship, at the university of my choice and study my degree.</p>
+        </div>
+
+        <div class="asp-item">
+          <img src="asp4.jpg.jpeg" class="asp-img" />
+          <p>Travel to Paris and visit the Eiffel Tower with my mother, try different dishes. </p>
+        </div>
+
+        <div class="asp-item">
+          <img src="asp5.jpg.jpeg"class="asp-img" />
+          <p>Learn to drive and then buy my own $85,000 truck from Excel Automotriz.</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <div class="section-desc muted">Find me on social media</div>
+      </div>
+
+      <div class="contact">
+        <div class="social">
+          
+          <div class="icon-wrap">
+            <div class="icon" aria-hidden="true">
+              
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="white" stroke-width="1.2" fill="none"></rect>
+                <circle cx="12" cy="12" r="3.2" stroke="white" stroke-width="1.2" fill="none"></circle>
+                <circle cx="17.7" cy="6.3" r="0.7" fill="white"></circle>
+              </svg>
+            </div>
+            <div>
+              <div class="small muted">Instagram</div>
+              <div class="username" id="igUser">@marjont.09</div>
+            </div>
+          </div>
+
+          
+          <div class="icon-wrap">
+            <div class="icon" aria-hidden="true">
+              
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 3h3v4h-3v14h-4V7H9V3h3V1.8C12 0.8 12.9 0 14 0h1v3z" fill="white"/>
+              </svg>
+            </div>
+            <div>
+              <div class="small muted">Facebook</div>
+              <div class="username" id="fbUser">marjorie.ardon.2025</div>
+            </div>
+      
+          </div>
+        </div>
+
+        
+        <div style="margin-left:auto;text-align:right">
+          <div class="muted small">Email</div>
+          <div><a href="mailto:tuemail@example.com" class="external">ardongiselle303@gmail.com</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  
+    
+    
+
+    
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalTech = document.getElementById('modalTech');
+    const modalLink = document.getElementById('modalLink');
+    const closeModal = document.getElementById('closeModal');
+
+    document.querySelectorAll('.project-thumb').forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        const img = thumb.querySelector('img').src;
+        const title = thumb.dataset.title || 'Proyecto';
+        const desc = thumb.dataset.desc || 'Descripción no disponible';
+        modalImg.src = img;
+        modalImg.alt = title;
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        modalTech.textContent = thumb.dataset.tech || 'HTML • CSS • JS';
+        modalLink.href = thumb.dataset.link || '#';
+        modalLink.style.display = thumb.dataset.link ? 'inline' : 'none';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+      });
+    });
+
+    
+    closeModal.addEventListener('click', ()=> {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+    });
+    modal.addEventListener('click', (e) => {
+      if(e.target === modal) {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden','true');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden','true');
+      }
+    });
+
+ 
+  </script>
+</body>
+</html>
